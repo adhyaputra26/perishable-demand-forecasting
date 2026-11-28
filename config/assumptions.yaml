@@ -1,0 +1,43 @@
+# Business assumptions for the ordering simulation.
+#
+# EVERYTHING HERE IS A PLACEHOLDER ASSUMPTION, NOT A GREAT GIANT FOODS FIGURE.
+# The Favorita data has no prices or costs, so rupiah impact in this repo is
+# SIMULATED from these inputs. Change them and re-run to see how results move.
+# The Streamlit dashboard exposes the same parameters as sliders.
+
+currency: IDR
+
+# Kaggle family -> proxy for a GGF product line
+families:
+  PRODUCE:
+    proxy_for: "Sunpride fresh fruit"
+    shelf_life_days: 3        # unsold stock older than this is written off
+    unit_price_idr: 30000     # placeholder selling price per sales unit
+    margin_pct: 0.30          # unit_cost = price * (1 - margin_pct)
+  BEVERAGES:
+    proxy_for: "Re.juve cold-pressed juice"
+    shelf_life_days: 5
+    unit_price_idr: 15000
+    margin_pct: 0.30
+  DAIRY:
+    proxy_for: "Dairy"
+    shelf_life_days: 7
+    unit_price_idr: 20000
+    margin_pct: 0.30
+
+costs:
+  # Spoiled unit costs this share of its unit cost (1.0 = full write-off).
+  spoilage_cost_share_of_unit_cost: 1.0
+  # A stockout loses the margin on the unmet demand (no backorders, no substitution).
+  stockout_cost: lost_margin
+
+policy:
+  # Order-up-to level = forecast quantile for the horizon. Compared against baselines.
+  quantiles: [0.5, 0.9]
+  review_period_days: 1
+
+validation:
+  # Time-based split: the last N days of train.csv are held out, nothing from them
+  # is used for features or fitting.
+  holdout_days: 28
+  random_seed: 42
