@@ -1,4 +1,4 @@
-# Raw and derived data are never committed (Kaggle competition terms)
+# Up and Downstream data are not comitted
 data/raw/*
 data/processed/*
 !data/raw/.gitkeep
@@ -6,7 +6,6 @@ data/processed/*
 models/
 
 # Credentials
-kaggle.json
 .env
 *.token
 
