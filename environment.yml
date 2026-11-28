@@ -1,4 +1,4 @@
-name: ggf-forecast
+name: pd-forecast
 channels:
   - conda-forge
 dependencies:
