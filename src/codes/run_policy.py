@@ -65,6 +65,23 @@ def matched_table(frontiers) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def cost_optimal_table(frontiers, scenario: str) -> pd.DataFrame:
+    """Each forecast at the multiplier that maximises net margin (= minimises spoilage + lost margin).
+
+    Tuned on the hold-out for every forecast alike, so it is a well-tuned best case. `at_grid_edge` flags
+    results where the optimum sits at the end of the tested range: the number is then not meaningful.
+    """
+    rows = []
+    for (fam, src), fr in frontiers.items():
+        r = fr.loc[fr["net_margin_idr"].idxmax()]
+        rows.append({"scenario": scenario, "family": fam, "source": src, "best_multiplier": r["multiplier"],
+                     "at_grid_edge": bool(r["multiplier"] in (GRID[0], GRID[-1])), "fill_rate": r["fill_rate"],
+                     "waste_pct_of_ordered": r["waste_pct_of_ordered"], "spoilage_idr": r["spoilage_idr"],
+                     "lost_margin_idr": r["lost_margin_idr"], "net_margin_idr": r["net_margin_idr"],
+                     "avg_inventory_idr": r["avg_inventory_idr"]})
+    return pd.DataFrame(rows)
+
+
 def pct_change(new: float, old: float) -> float:
     return float("nan") if not old else (new / old - 1.0) * 100.0
 
@@ -139,6 +156,7 @@ def main() -> int:
         points.append(policy_points(data, cfg, life).assign(scenario=name))
         matched.append(matched_table(fr).assign(scenario=name))
     points, matched = pd.concat(points), pd.concat(matched)
+    cost_opt = pd.concat([cost_optimal_table(fronts[n], n) for n in SCENARIOS])
 
     sens = []
     for s in SHELF_LIVES:
@@ -155,6 +173,7 @@ def main() -> int:
     points.to_csv(common.REPORTS / "policy_points.csv", index=False)
     matched.to_csv(common.REPORTS / "policy_matched.csv", index=False)
     sens.to_csv(common.REPORTS / "policy_sensitivity.csv", index=False)
+    cost_opt.to_csv(common.REPORTS / "policy_cost_optimal.csv", index=False)
     plot_frontiers(fronts["daily_fresh"], fronts["config"], points[points.scenario == "daily_fresh"],
                    common.FIGURES / "policy_frontier.png")
 
@@ -188,6 +207,19 @@ def main() -> int:
             "stock model": t[("avg_inventory_idr", fam, MODEL)] / 1e6,
             "stock base": t[("avg_inventory_idr", fam, BASELINE)] / 1e6})
         print(f"   {fam}\n" + out.round(2).to_string())
+
+    print("\n5) Each forecast at its net-margin-maximising multiplier (tuned on the hold-out; daily_fresh only)")
+    co = cost_optimal_table(fronts["daily_fresh"], "daily_fresh")
+    if co["at_grid_edge"].any():
+        print("   WARNING: some optima sit at the edge of the tested range; ignore those rows.")
+    pv = co.pivot(index="source", columns="family", values="net_margin_idr") / 1e9
+    print(pv.round(2).to_string(), "<- net margin IDR bn (simulated)")
+    print((co.pivot(index="source", columns="family", values="best_multiplier")).round(2).to_string(), "<- best multiplier")
+    print((co.pivot(index="source", columns="family", values="fill_rate") * 100).round(1).to_string(), "<- fill rate %")
+    tot = co.groupby("source")[["net_margin_idr", "spoilage_idr", "lost_margin_idr"]].sum() / 1e9
+    g = tot.loc[MODEL, "net_margin_idr"] - tot.loc[BASELINE, "net_margin_idr"]
+    print(f"   all families: net margin {tot.loc[MODEL, 'net_margin_idr']:.2f} vs {tot.loc[BASELINE, 'net_margin_idr']:.2f} IDR bn "
+          f"({g:+.2f} bn, {pct_change(tot.loc[MODEL, 'net_margin_idr'], tot.loc[BASELINE, 'net_margin_idr']):+.2f}%)")
 
     gap = (points.ordered - points.sold - points.spoiled - points.end_stock).abs().max()
     print(f"\ncheck: max |ordered - sold - spoiled - end stock| = {gap:.6f}")
