@@ -205,7 +205,7 @@ with tab4:
                                                "spoilage cost share"]).set_index("family"), use_container_width=True)
     st.subheader("Limitations")
     st.markdown(
-        "- Proxy data: Ecuadorian supermarket sales, not Great Giant Foods sales. No prices or costs in the data.\n"
+        "- Proxy data: Ecuadorian supermarket sales. No prices or costs in the data.\n"
         "- No lead time beyond one day, pack sizes, holding cost, substitution or shelf-space limits.\n"
         "- Hold-out covers May to August 2017 only, no December. History after cleaning is about 2.2 years.\n"
         "- The multiplier that sets the fill rate is tuned on the hold-out for model and baseline alike.")
