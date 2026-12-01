@@ -6,13 +6,13 @@
 ## Recommendation
 1. **Order up to the model's forecast for tomorrow, scaled to a target service level.** Do not simply order the highest plausible demand.
 2. **Pick the service level from the cost ratio.** The standard rule is to order up to the demand quantile equal to lost margin divided by (lost margin plus spoilage cost). With the placeholder numbers (30% margin, a spoiled unit costs its full unit cost) that is about 0.30, and the simulation agrees: the model's best order level was about 0.95 times its median forecast, giving 90% to 94% fill, not 99%. Lines with a higher margin or cheaper write-offs justify a higher service level.
-3. **Use the P90 policy only where a stockout is much costlier than spoilage.** It reaches roughly 98% to 99.5% fill, but with a 1-day sellable life it wastes 11.8% to 14.8% of units ordered.
+3. **Use the P90 policy only where a stockout is much costlier than spoilage.** It reaches roughly 98% to 99.5% fill, but with a 1-day sellable life it wastes 11.9% to 14.9% of units ordered.
 
 ## Evidence
-- Forecast error (WAPE) is 7.7% for produce, 11.8% for beverages and 8.6% for dairy, 14% to 25% lower than the best simple baseline (4-week same-weekday mean) in every one of nine tests.
-- At the same 95% fill rate with a 1-day sellable life, the model-based policy spoils 39% fewer units (1.69M vs 2.80M).
+- Forecast error (WAPE) is 7.5% for produce, 11.8% for beverages and 8.7% for dairy, 15% to 25% lower than the best simple baseline (4-week same-weekday mean) in every one of nine tests.
+- At the same 95% fill rate with a 1-day sellable life, the model-based policy spoils 40% fewer units (1.69M vs 2.80M).
 - With 3 to 7 day shelf lives almost nothing spoils under any policy, but the model needs 38% less stock for the same 95% fill rate.
-- With each approach at its best order level, simulated waste plus lost-sale cost falls 17.5% and net margin rises 3.3%.
+- With each approach at its best order level, simulated waste plus lost-sale cost falls 17.9% and net margin rises 3.4%.
 
 ## When to trust the forecast and when to override
 | Situation | Action |

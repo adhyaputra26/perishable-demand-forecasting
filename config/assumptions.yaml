@@ -4,16 +4,16 @@
 
 currency: IDR
 
-# Kaggle family -> proxy for a GGF product line
+# Kaggle family -> proxy for a generic product line
 # Margin percentages are assumptions
 families:
   PRODUCE:
-    proxy_for: "Sunpride fresh fruit"
+    proxy_for: "Fresh Fruit"
     shelf_life_days: 3        # unsold stock older than this is written off
     unit_price_idr: 30000     # placeholder selling price per sales unit
     margin_pct: 0.30          # unit_cost = price * (1 - margin_pct)
   BEVERAGES:
-    proxy_for: "Re.juve cold-pressed juice"
+    proxy_for: "Cold-pressed juice"
     shelf_life_days: 5
     unit_price_idr: 15000
     margin_pct: 0.30

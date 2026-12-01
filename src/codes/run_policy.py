@@ -1,21 +1,20 @@
 #!/usr/bin/env python
-"""
-Compare ordering policies in simulated rupiah, using data/processed/predictions.csv.
+"""Compare ordering policies in simulated rupiah, using data/processed/predictions.csv.
 
     python src/codes/run_forecast.py   # once, writes the predictions
     python src/codes/run_policy.py
 
-Policies are "order up to *forecast*" each morning (see policy.py). To compare a model with a baseline
-fairly, the main result is the outcome at the same fill rate (share of demand met): each forecast is
+Policies are "order up to <forecast>" each morning (see policy.py). To compare a model with a baseline
+fairly, the main result is the outcome at the SAME fill rate (share of demand met): each forecast is
 scaled by a multiplier to trace a frontier, and the frontiers are compared at fixed fill rates. The
-multiplier is chosen on the hold-out for every forecast, so this is an optimistic "well-tuned"
+multiplier is chosen on the hold-out for every forecast alike, so this is an optimistic "well-tuned"
 view for both sides. The calibrated P90 policies use no hold-out tuning.
 
 Two scenarios, because perishability decides what the forecast is worth:
 - daily_fresh: sellable life of 1 day, anything unsold at close is written off.
 - config: the shelf lives in config/assumptions.yaml.
 
-Rupiah figures are simulated from config/assumptions.yaml.
+Rupiah figures are SIMULATED from config/assumptions.yaml, not Great Giant Foods numbers.
 """
 from __future__ import annotations
 
@@ -67,10 +66,9 @@ def matched_table(frontiers) -> pd.DataFrame:
 
 
 def cost_optimal_table(frontiers, scenario: str) -> pd.DataFrame:
-    """
-    Each forecast at the multiplier that maximises net margin (= minimises spoilage + lost margin).
+    """Each forecast at the multiplier that maximises net margin (= minimises spoilage + lost margin).
 
-    Tuned on the hold-out for every forecast, so it is a well-tuned best case. `at_grid_edge` flags
+    Tuned on the hold-out for every forecast alike, so it is a well-tuned best case. `at_grid_edge` flags
     results where the optimum sits at the end of the tested range: the number is then not meaningful.
     """
     rows = []
