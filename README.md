@@ -84,7 +84,7 @@ At 95% fill, spoiled share of units ordered: PRODUCE 3.0% vs 4.1%, BEVERAGES 7.3
 
 For ease of access, the dashboard is deployed on streamlit:
 ![Dashboard: stock held versus fill rate](reports/figures/dashboard.png)
-https://k75ist9nwbd3aepqjvnxaq.streamlit.app/
+**[Live dashboard](https://k75ist9nwbd3aepqjvnxaq.streamlit.app/)**: change the shelf life, margin and fill rate and see the model versus baseline result recompute.
 
 
 ## How to run
