@@ -29,10 +29,8 @@ def load_raw() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
 
 
 def find_model_start(panel: pd.DataFrame) -> pd.Timestamp:
-    """First month from which PRODUCE store coverage stays >= 95% of DAIRY coverage.
-
-    Same rule as notebooks/01_eda.ipynb. Before this date PRODUCE is recorded by only about half
-    the stores (or switches on and off), so the three families are not comparable.
+    """
+    First month from which PRODUCE store coverage stays >= 95% of DAIRY coverage as mentioned in EDA 1
     """
     sold = panel[panel["sales"] > 0]
     by_month = sold.groupby([sold["date"].dt.to_period("M"), "family"])["store_nbr"].nunique().unstack("family")
@@ -44,10 +42,11 @@ def find_model_start(panel: pd.DataFrame) -> pd.Timestamp:
 
 
 def load_panel() -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.Timestamp]:
-    """Return (panel, stores, holidays, model_start).
-
-    panel: one row per date x store x family (3 families) from MODEL_START, with
-    `store_closed` = True when the store sold nothing in ANY family that day.
+    """
+    Return (panel, stores, holidays, model_start).
+    
+    panel: one row per date x store x family (3 families) from MODEL_START, 
+    with `store_closed` = True when the store sold nothing in ANY family that day.
     """
     train, stores, holidays = load_raw()
     store_day = train.groupby(["store_nbr", "date"], as_index=False)["sales"].sum().rename(columns={"sales": "store_total"})

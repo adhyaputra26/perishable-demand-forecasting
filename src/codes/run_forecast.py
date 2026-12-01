@@ -5,7 +5,7 @@
     python src/codes/run_forecast.py --folds 1  # last 28 days only
 
 Setup: a 1-day-ahead forecast for every open store x family x day. The model is fitted once per fold
-on data up to the day before the hold-out and is NOT refitted inside it; lag and rolling features for a
+on data up to the day before the hold-out and is NOT refitted inside it. lag and rolling features for a
 hold-out day use actual sales up to the previous day (what a daily ordering process would know).
 Outputs: data/processed/predictions.csv, reports/forecast_metrics.csv, reports/quantile_metrics.csv,
 reports/figures/forecast_*.png

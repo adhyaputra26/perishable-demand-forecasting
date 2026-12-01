@@ -1,9 +1,10 @@
-"""Perishable ordering policy simulator.
+"""
+Perishable ordering policy simulator.
 
     streamlit run app/streamlit_app.py
 
 Needs data/processed/predictions.csv (python src/codes/run_forecast.py). Every rupiah figure is simulated
-from the assumptions in the sidebar (defaults: config/assumptions.yaml), not Great Giant Foods data.
+from the assumptions in the sidebar (defaults: config/assumptions.yaml).
 """
 import sys
 from pathlib import Path
@@ -62,7 +63,7 @@ cfg = common.load_config()
 
 # ---------------------------------------------------------------- sidebar
 st.sidebar.header("Assumptions (adjustable)")
-st.sidebar.caption("Placeholders, not Great Giant Foods figures. The dataset has no prices or costs.")
+st.sidebar.caption("Placeholders. The dataset has no prices or costs.")
 baseline_name = st.sidebar.selectbox("Baseline forecast", list(BASELINES), index=0)
 baseline_col = BASELINES[baseline_name]
 fill_pct = st.sidebar.slider("Target fill rate (% of demand met)", 85, 99, 95)
@@ -196,7 +197,7 @@ with tab4:
         "- Every morning stock is topped up to the forecast level (times a multiplier). The order is placed the day "
         "before, from a forecast that only uses sales up to that day.\n"
         "- Customers buy oldest stock first. Demand is recorded sales, a proxy: stockouts would hide real demand.\n"
-        "- Unmet demand is a lost sale (no backorders, no substitution). Stock past its sellable life is written off.\n"
+        "- Unmet demand is a lost sale. Stock past its sellable life is written off.\n"
         "- The model is fitted once per fold and not refitted inside the 28-day hold-out. Closed store-days are excluded.\n"
         "- Fill rate = share of demand met. Spoilage cost = spoiled units x unit cost x the share set in the sidebar.")
     st.subheader("Current assumptions")

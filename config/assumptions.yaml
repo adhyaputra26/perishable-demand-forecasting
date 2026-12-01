@@ -1,13 +1,11 @@
 # Business assumptions for the ordering simulation.
 #
-# EVERYTHING HERE IS A PLACEHOLDER ASSUMPTION, NOT A GREAT GIANT FOODS FIGURE.
-# The Favorita data has no prices or costs, so rupiah impact in this repo is
-# SIMULATED from these inputs. Change them and re-run to see how results move.
-# The Streamlit dashboard exposes the same parameters as sliders.
+# The Favorita data has no prices or costs, so rupiah impact in this repo is simulated from these inputs.
 
 currency: IDR
 
 # Kaggle family -> proxy for a GGF product line
+# Margin percentages are assumptions
 families:
   PRODUCE:
     proxy_for: "Sunpride fresh fruit"
@@ -37,7 +35,6 @@ policy:
   review_period_days: 1
 
 validation:
-  # Time-based split: the last N days of train.csv are held out, nothing from them
-  # is used for features or fitting.
+  # Time-based split: the last N days of train.csv are held out, nothing from them is used for features or fitting.
   holdout_days: 28
-  random_seed: 42
+  random_seed: 666

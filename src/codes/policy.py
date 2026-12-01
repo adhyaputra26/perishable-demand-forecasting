@@ -1,15 +1,15 @@
-"""Ordering-policy simulation on the hold-out forecasts.
+"""
+Ordering-policy simulation on the hold-out forecasts.
 
 Model of the store (one store x family at a time, all stores in parallel):
 - Every morning stock is topped up to an order-up-to level (the policy). The order uses a forecast that
   was available the day before and arrives fresh, with `shelf_life` days of life.
 - Customers buy first-in-first-out. Demand = recorded sales (a proxy: stockouts would hide demand).
-- Unmet demand is a lost sale (no backorders, no substitution).
+- Unmet demand is a lost sale.
 - Stock that reaches the end of its last day unsold is written off (spoiled).
-- Each hold-out fold is simulated from empty stock; stock left at the end of a fold is reported, not
-  counted as waste.
+- Each hold-out fold is simulated from empty stock; stock left at the end of a fold is reported, not counted as waste.
 
-All rupiah figures are SIMULATED from the assumptions in config/assumptions.yaml.
+All rupiah figures are simulated from the assumptions in config/assumptions.yaml.
 """
 from __future__ import annotations
 

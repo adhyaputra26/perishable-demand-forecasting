@@ -64,7 +64,6 @@ def build_features(panel: pd.DataFrame, holidays: pd.DataFrame, stores: pd.DataF
     base = panel.set_index(["date", "family", "store_nbr"])[["sales", "onpromotion", "store_closed"]]
     df = base.join(wide_feats, how="left").reset_index()
 
-    # ---- known-in-advance features ----
     d = df["date"]
     df["dow"] = d.dt.dayofweek
     df["dom"] = d.dt.day
@@ -101,8 +100,8 @@ def add_baselines(df: pd.DataFrame) -> pd.DataFrame:
     """Simple 1-day-ahead baselines built only from past values (columns already lag-safe)."""
     out = df.copy()
     out["seasonal_naive"] = out["lag_7"].fillna(out["dow4"]).fillna(out["ma_28"])  # same weekday last week
-    out["ma7"] = out["ma_7"].fillna(out["ma_28"])                                   # mean of last 7 open days
-    out["dow4_mean"] = out["dow4"].fillna(out["ma_7"])                              # mean of last 4 same weekdays
+    out["ma7"] = out["ma_7"].fillna(out["ma_28"])                                  # mean of last 7 open days
+    out["dow4_mean"] = out["dow4"].fillna(out["ma_7"])                             # mean of last 4 same weekdays
     return out
 
 

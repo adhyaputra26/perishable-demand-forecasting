@@ -1,7 +1,8 @@
 #!/usr/bin/env python
-"""Run the whole case study with one command:
+"""
+Run the whole case study with one command:
 
-    python run_all.py
+    python end_to_end_app.py
 
 Steps: check packages and data -> unit tests -> forecast (baselines vs LightGBM) -> ordering-policy
 simulation -> open the Streamlit dashboard in your browser (Ctrl+C in this window stops it).
