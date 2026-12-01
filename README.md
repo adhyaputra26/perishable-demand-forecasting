@@ -82,6 +82,11 @@ At 95% fill, spoiled share of units ordered: PRODUCE 3.0% vs 4.1%, BEVERAGES 7.3
 ### Dashboard
 `python end_to_end_app.py` opens it (see below). It shows the model-versus-baseline result at a chosen fill rate, the waste or stock versus service-level curve, forecast accuracy by store, and the assumptions.
 
+For ease of access, the dashboard is deployed on streamlit:
+![Dashboard: stock held versus fill rate](reports/figures/dashboard.png)
+https://k75ist9nwbd3aepqjvnxaq.streamlit.app/
+
+
 ## How to run
 ```bash
 # 1. Environment (Anaconda)
