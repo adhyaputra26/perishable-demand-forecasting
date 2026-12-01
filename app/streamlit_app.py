@@ -84,7 +84,7 @@ target = fill_pct / 100
 
 # ---------------------------------------------------------------- header
 st.title("Perishable ordering: forecast model vs baseline")
-st.warning("SIMULATED results. Rupiah figures come from the adjustable assumptions in the sidebar; sales data is "
+st.warning("SIMULATED results. Rupiah figures come from the adjustable assumptions in the sidebar. Sales data is "
            "Corporacion Favorita (Ecuador), used as a stand-in for fresh fruit, juice and dairy.", icon="⚠️")
 
 tab1, tab2, tab3, tab4 = st.tabs(["Result at a given fill rate", "Waste / stock vs service level",
