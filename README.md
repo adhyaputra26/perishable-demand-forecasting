@@ -18,7 +18,7 @@ Kaggle [Store Sales - Time Series Forecasting](https://www.kaggle.com/competitio
 | BEVERAGES | Cold-pressed Juice |
 | DAIRY | Dairy |
 
-Raw data is not in this repo (competition terms). To run, download the data from Kaggle (accept the competition rules first; Kaggle API or manual download) and put the files, or the downloaded zip, into `data/raw/`.
+Raw data is not in this repo (competition terms). To run, download the data from Kaggle (accept the competition rules first, then download using Kaggle API or manual download) and put the files, or the downloaded zip, into `data/raw/`.
 
 What the EDA ([`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb)) found and how it shaped the work:
 - **Usable history starts 2015-06-01** (807 days to 2017-08-15). Before that, PRODUCE is recorded by only about half the stores or switches on and off, and BEVERAGES shifts with it. Earlier data is not used.
@@ -28,9 +28,9 @@ What the EDA ([`notebooks/01_eda.ipynb`](notebooks/01_eda.ipynb)) found and how 
 - Recorded sales are a proxy for demand: a stockout would hide demand, and this data cannot show it.
 
 ## Approach
-1. **Forecast.** 1-day-ahead forecast for every open store and family. Features use sales up to the previous day only (lags 1, 7, 14, 21, 28; rolling means and spread; same-weekday mean of the last 4 weeks), plus calendar, holidays, planned promotion and store attributes. A unit test confirms that changing one day's sales cannot change any feature on that day or earlier.
+1. **Forecast.** 1-day-ahead forecast for every open store and family. Features use sales up to the previous day only (lags 1, 7, 14, 21, 28, rolling means & spread, and same-weekday mean of the last 4 weeks), plus calendar, holidays, planned promotion and store attributes. A unit test confirms that changing one day's sales cannot change any feature on that day or earlier.
 2. **Validation.** Three consecutive 28-day hold-outs (2017-05-24 to 2017-08-15). The model is fitted once per fold on data before the hold-out and is not refitted inside it. Hyperparameters are fixed, not tuned. Baselines: same day last week, 7-day mean, 4-week same-weekday mean. LightGBM gives P50 and P90 forecasts.
-3. **Ordering simulation.** Each morning stock is topped up to a forecast-based level; customers buy oldest stock first; unmet demand is a lost sale; stock past its sellable life is written off. To compare fairly, forecasts are scaled so that model and baseline reach the **same fill rate** (share of demand met), then waste, stock and margin are compared.
+3. **Ordering simulation.** Each morning stock is topped up to a forecast-based level.  Customers buy oldest stock first, unmet demand is a lost sale, and stock past its sellable life is written off. To compare fairly, forecasts are scaled so that model and baseline reach the **same fill rate** (share of demand met), then waste, stock and margin are compared.
 4. **Dashboard** with adjustable shelf life, price, margin and spoilage cost.
 5. **Decision memo:** [`reports/decision_memo.md`](reports/decision_memo.md).
 
@@ -63,7 +63,7 @@ P90 forecasts: the share of days where actual sales were at or below the forecas
 
 At 95% fill, spoiled share of units ordered: PRODUCE 3.0% vs 4.1%, BEVERAGES 7.3% vs 12.0%, DAIRY 3.7% vs 5.8%. Simulated spoilage cost: IDR 21.6bn vs 34.8bn.
 
-**Scenario B: shelf lives in `config/assumptions.yaml`** (PRODUCE 3, BEVERAGES 5, DAIRY 7 days). With daily top-ups, stock turns over before it expires, so almost nothing spoils under any policy (the 4-week baseline wastes 687 units at 95% fill, the model none; at 98% it is 3,060 against 39). The forecast pays off as less stock needed for the same service:
+**Scenario B: shelf lives in `config/assumptions.yaml`** (PRODUCE 3, BEVERAGES 5, DAIRY 7 days). With daily top-ups, stock turns over before it expires, meaning almost nothing spoils under any policy (the 4-week baseline wastes 687 units at 95% fill and the model none, while at 98% it is 3,060 against 39). The forecast pays off as less stock needed for the same service:
 
 | Fill rate | Avg stock held overnight: LightGBM | Baseline | Change |
 |---|---|---|---|
@@ -100,11 +100,11 @@ Useful options: `--no-dashboard` (analysis only), `--skip-tests`, `--port 8502`.
 - **Proxy data:** Ecuadorian supermarket sales, not the real company's sales.
 - **No prices or costs in the data:** margin, spoilage cost, price and shelf life are adjustable assumptions (see `config/assumptions.yaml`). All rupiah results are simulated.
 - **Recorded sales stand in for demand.** Stockouts would hide demand.
-- **Simulation is simple:** 1-day ordering lead time, no pack sizes, holding cost, substitution, backorders or shelf-space limits; full write-off of expired stock; each fold starts from empty stock.
+- **Simulation is simple:** There is a 1-day ordering lead time and no pack sizes, holding cost, substitution, backorders or shelf-space limits. Expired stock is fully written off, and each fold starts from empty stock.
 - **Fair, but optimistic, comparison:** the multiplier that sets each fill rate was tuned on the hold-out for model and baseline alike. The calibrated P90 results involve no such tuning.
 - **Short, narrow validation:** about 2.2 years of usable history and hold-outs in May to August 2017 only. December and other holidays are untested.
 - **Evaluation uses open store-days only,** whereas a real forecast would not know closures in advance.
-- Hyperparameters are fixed and not tuned; promotion effects cannot be assessed (see Data).
+- Hyperparameters are fixed and not tuned and promotion effects cannot be assessed (see Data).
 
 ## Repo layout
 ```
